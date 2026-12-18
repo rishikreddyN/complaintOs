@@ -1,0 +1,1 @@
+"""ComplaintOS application package."""

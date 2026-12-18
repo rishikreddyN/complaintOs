@@ -1,0 +1,10 @@
+import { BarChart3, BookOpen, ClipboardList, FileSearch, Lightbulb, Menu, Network, PanelLeftClose, X } from 'lucide-react'
+import { StatusPill } from '../common/StatusPill'
+
+const navigation = [
+  ['overview', 'Overview', BarChart3], ['complaints', 'Complaints', ClipboardList], ['intelligence', 'Intelligence Center', Lightbulb], ['investigations', 'Investigations', FileSearch], ['resolutions', 'Resolutions', Network], ['memory', 'Memory Ledger', BookOpen],
+]
+
+export default function AppShell({ page, setPage, children, backendState, onBack }) {
+  return <div className="app-shell"><aside className="sidebar"><button type="button" className="sidebar-brand" onClick={onBack} aria-label="Go to ComplaintOS home"><span className="brand-mark">C</span><div><strong>ComplaintOS</strong><small>Collective intelligence</small></div></button><div className="sidebar-section-label">WORKSPACE</div><nav>{navigation.map(([id, label, Icon]) => <button className={page === id ? 'nav-item active' : 'nav-item'} key={id} onClick={() => setPage(id)}><Icon size={17} /><span>{label}</span>{id === 'intelligence' && <span className="nav-signal" />}</button>)}</nav><div className="sidebar-bottom"><div className="memory-mini"><span className="mini-icon"><Network size={16} /></span><div><strong>Memory bank</strong><small>shop_a_complaints</small></div></div><button className="nav-item sidebar-collapse"><PanelLeftClose size={17} />Collapse sidebar</button></div></aside><main className="app-main"><header className="app-header"><button className="mobile-menu" aria-label="Open navigation"><Menu size={20} /></button><div><span className="header-kicker">OPERATIONS / {navigation.find(([id]) => id === page)?.[1].toUpperCase()}</span><h1>{navigation.find(([id]) => id === page)?.[1]}</h1></div><div className="header-actions"><div className="api-status"><span className={`live-dot ${backendState ? 'online' : ''}`} />{backendState ? 'API connected' : 'API unavailable'}</div><button className="button button-quiet back-button" onClick={onBack}>← Story</button></div></header><div className="page-content">{children}</div></main></div>
+}
